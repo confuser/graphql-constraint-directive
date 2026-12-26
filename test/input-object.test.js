@@ -66,6 +66,25 @@ module.exports.test = function (setup, implType) {
           'Variable "$input" got invalid value 2 at "input.title"' + valueByImplType(implType, '; Expected type "title_Int_NotNull_min_3"') + '. Must be at least 3')
       })
 
+      it('should fail - input after a __typename field', async function () {
+        const { body, statusCode } = await this.request
+          .post('/graphql')
+          .set('Accept', 'application/json')
+          .send({
+            query: /* GraphQL */`
+              mutation createBooks($input1: BookInput, $input2: BookInput) {
+                one: createBook(input: $input1) { title __typename }
+                two: createBook(input: $input2) { title __typename }
+              }
+            `,
+            variables: { input1: { title: 3 }, input2: { title: 2 } }
+          })
+
+        isStatusCodeError(statusCode, implType)
+        strictEqual(body.errors[0].message,
+          'Variable "$input2" got invalid value 2 at "input2.title"' + valueByImplType(implType, '; Expected type "title_Int_NotNull_min_3"') + '. Must be at least 3')
+      })
+
       it('should fail - nested objects', async function () {
         const { body, statusCode } = await this.request
           .post('/graphql')
