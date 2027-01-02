@@ -24,7 +24,8 @@
     },
     "include": [
         "./test/typescript/apollo.ts",
-        "./test/typescript/constraint-directive-error.ts"
+        "./test/typescript/constraint-directive-error.ts",
+        "./test/typescript/validate-query.ts"
     ],
     "exclude": [
         "node_modules",
