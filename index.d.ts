@@ -43,7 +43,7 @@ interface StringArguments {
     maxLength?: number;
     minLength?: number;
     startsWith?: string;
-    endWith?: string;
+    endsWith?: string;
     contains?: string;
     notContains?: string;
     pattern?: string;
@@ -125,7 +125,7 @@ export const constraintDirectiveTypeDefs: string
  * @param variables used in the query to validate
  * @param operationName optional name of the GraphQL operation to validate
  */
-export function validateQuery () : (schema: GraphQLSchema, query: DocumentNode, variables: Record<string, any>, operationName?: string, pluginOptions?: {}) => Array<ConstraintDirectiveError>;
+export function validateQuery (schema: GraphQLSchema, query: DocumentNode, variables: Record<string, any>, operationName?: string, pluginOptions?: {}) : Array<ConstraintDirectiveError>;
 
 /**
  * Create Apollo 3 plugin performing query validation.
